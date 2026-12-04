@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Combate_ConsumoItems", "Combate_ConsumoItems\Combate_ConsumoItems.csproj", "{3F8393EB-9295-44A6-846B-74A6B550711D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ejemplo", "Ejemplo\Ejemplo.csproj", "{FD1C6161-BFE0-43E1-B922-1F7FC0AFF014}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Caminata", "Caminata\Caminata.csproj", "{F222A18D-7E03-40EC-B576-29355C709A2B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F8393EB-9295-44A6-846B-74A6B550711D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F8393EB-9295-44A6-846B-74A6B550711D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F8393EB-9295-44A6-846B-74A6B550711D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F8393EB-9295-44A6-846B-74A6B550711D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD1C6161-BFE0-43E1-B922-1F7FC0AFF014}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD1C6161-BFE0-43E1-B922-1F7FC0AFF014}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD1C6161-BFE0-43E1-B922-1F7FC0AFF014}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD1C6161-BFE0-43E1-B922-1F7FC0AFF014}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F222A18D-7E03-40EC-B576-29355C709A2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F222A18D-7E03-40EC-B576-29355C709A2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F222A18D-7E03-40EC-B576-29355C709A2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F222A18D-7E03-40EC-B576-29355C709A2B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
