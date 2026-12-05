@@ -1,8 +1,36 @@
 ﻿// MECÁNICA DE COMBATE POR TURNOS Y CONSUMO DE ÍTEMS
 
+/*
+ Explicación de mecánicas:
+ 
+ 1. ATAQUE
+ Debido a la presencia de enemigos que bloquean el paso del jugador y le ocasionan daño, el personaje puede atacar 
+ haciendo uso de su espada, misma que conforme el paso de los niveles, el daño que causa va aumentando. 
+ El jugador debe de estar en un cierto rango de cercanía para poder atacar al enemigo y dependiendo de la categoría 
+ o nivel, la vida del enemigo y el propio daño de sus ataques irá aumentando también.
+
+ 2. CONSUMO DE ÍTEMS.
+ El personaje podrá consumir dos ítems que le ofrecerán ventajas al jugador a lo largo del nivel. 
+ No obstante, solo se contará con una cantidad reducida que no podrá recuperarse una vez se hayan utilizado y se generarán 
+ de manera random. El máximo es de 2 por ambos objetos, ya sea uno de cada uno o dos de uno mismo y cero del otro.
+ 
+ Los ítems son los siguientes:
+
+ - Poción de Vida: La vida se restaurará una vez este ítem sea consumido, dependiendo del nivel, mayor será 
+   la cantidad que regenere. En el nivel 1 será 20, en el 5 será 50 y en el 6 será 70. La cantidad de pociones es 
+   limitada, en dado caso de que salgan dos, ambas regenerarán la misma cantidad de vida según el nivel.
+
+ - Escudo de invulnerabilidad: Le ofrece al jugador, por una determinada cantidad de turnos, una completa invulnerabilidad 
+   a cualquier ataque. Conforme se suba de nivel, la cantidad de turnos que esté activo, irá aumentando.
+   En el nivel 1, estará activo un turno. En el nivel 5 serán dos turnos y en el nivel 6, tres turnos. 
+   La cantidad de este escudo es limitada, en dado caso de recibir dos, ambos ofrecerán invulnerabilidad por la 
+   misma cantidad de turnos dependiendo del nivel.
+
+ */
+
 const int VIDA_MAX_JUG = 200;
 const int VIDA_ENM_BASE = 150;
-const int DANO_ESPADA_BASE = 20;
+const int DANO_ESPADA_BASE = 50;
 const int DANO_ENM_BASE = 15;
 const int CURACION_POCION = 20;
 const int DURACION_ESCUDO = 1;
@@ -35,14 +63,13 @@ Console.WriteLine("  ");
 Console.WriteLine("Conforme avances de nivel, tu poder aumentará, pero el de tus enemigos también...");
 Console.WriteLine("Se te serán otorgados dos objetos que te facilitarán tu victoria, los cuales son los siguientes:");
 Console.WriteLine("  ");
-Console.WriteLine("POCIÓN DE VIDA: Aumentará tu vida al ser consumida. Conforme avance cada nivel, su fuerza aumentará. ");
+Console.WriteLine("POCIÓN DE VIDA: Aumentará tu vida al ser consumida. Conforme avance cada nivel, su fuerza aumentará.");
 Console.WriteLine("ESCUDO DE INVULNERABILIDAD: Te permitirá ser inmune a los ataques de tus enemigos por algunos turnos. Estos irán aumentando conforme se avance de nivel.");
 Console.WriteLine("ÚSALOS SABIAMENTE. Pues una vez agotados, no se recuperarán nunca.");
 Console.WriteLine("  ");
 Console.WriteLine("Debes recordar que no puedes atacar al enemigo si estás fuera de rango (Distancia mayor a 1).");
-Console.WriteLine("Deberás acercarte primero para quedar en rango cuerpo a cuerpo.");
-Console.WriteLine("El enemigo también avanzará si está lejos; si él acorta la");
-Console.WriteLine("distancia primero, tú ya quedarás en rango para atacar, pero él te atacará primero.");
+Console.WriteLine("Si intentas atacar estando lejos, fallarás y perderás tu turno mientras el enemigo aprovecha para avanzar.");
+Console.WriteLine("También puedes optar por ESPERAR para dejar que el enemigo acorte la distancia primero.");
 Console.WriteLine("  ");
 Console.WriteLine("Buena suerte, Arcángel. Que la fuerza de Dios te acompañe.");
 Console.WriteLine("  ");
@@ -68,8 +95,8 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
     {
         Console.WriteLine("=== NIVEL 1 ===");
         vidaEnm = VIDA_ENM_BASE;
-        danoEspada = DANO_ESPADA_BASE;
-        danoEnemigo = DANO_ENM_BASE;
+        danoEspada = DANO_ESPADA_BASE;          // 50 de daño
+        danoEnemigo = DANO_ENM_BASE;            // 15 de daño
         curacionPocion = CURACION_POCION;
         duracionEscudo = DURACION_ESCUDO;
     }
@@ -77,8 +104,8 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
     {
         Console.WriteLine("=== NIVEL 5 ===");
         vidaEnm = VIDA_ENM_BASE + 50;
-        danoEspada = DANO_ESPADA_BASE + 10;
-        danoEnemigo = DANO_ENM_BASE + 10;
+        danoEspada = DANO_ESPADA_BASE + 15;     // 65 de daño
+        danoEnemigo = DANO_ENM_BASE + 25;       // 40 de daño
         curacionPocion = CURACION_POCION + 30;
         duracionEscudo = DURACION_ESCUDO + 1;
     }
@@ -86,14 +113,14 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
     {
         Console.WriteLine("=== NIVEL 6 ===");
         vidaEnm = VIDA_ENM_BASE + 100;
-        danoEspada = DANO_ESPADA_BASE + 20;
-        danoEnemigo = DANO_ENM_BASE + 15;
+        danoEspada = DANO_ESPADA_BASE + 30;     // 80 de daño
+        danoEnemigo = DANO_ENM_BASE + 45;       // 60 de daño
         curacionPocion = CURACION_POCION + 50;
         duracionEscudo = DURACION_ESCUDO + 2;
     }
 
-    Console.WriteLine("Vida del jugador: " + vidaJug);
-    Console.WriteLine("Vida del enemigo: " + vidaEnm);
+    Console.WriteLine($"Vida del jugador: {vidaJug} | Daño de tu espada: {danoEspada}");
+    Console.WriteLine($"Vida del enemigo: {vidaEnm} | Daño del enemigo: {danoEnemigo}");
     Console.WriteLine($"Inventario -> Pociones: {pocion} | Escudos: {escudo}");
     Console.WriteLine($"Distancia inicial entre tú y el enemigo: {distancia} pasos.");
 
@@ -106,13 +133,15 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
         if (turno == 1)
         {
             Console.WriteLine("  ");
-            Console.WriteLine($"¡Turno del jugador! (Distancia actual: {distancia} | Rango de espada: {RANGO_COMBATE})");
+            string estadoEscudo = turnosEscudo > 0 ? $" | Escudo activo: {turnosEscudo} turno(s)" : "";
+            Console.WriteLine($"¡Turno del jugador! (Distancia actual: {distancia} | Rango de espada: {RANGO_COMBATE}{estadoEscudo})");
             Console.WriteLine("Opción 1: ACERCARSE AL ENEMIGO.");
             Console.WriteLine("Opción 2: ATAQUE.");
             Console.WriteLine("Opción 3: USO DE ÍTEM.");
+            Console.WriteLine("Opción 4: ESPERAR (Dejar que el enemigo avance).");
             decision = Console.ReadLine();
 
-            if (decision != "1" && decision != "2" && decision != "3")
+            if (decision != "1" && decision != "2" && decision != "3" && decision != "4")
             {
                 Console.WriteLine("  ");
                 Console.WriteLine("Opción inválida. Intenta de nuevo.");
@@ -149,8 +178,8 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
                 else
                 {
                     Console.WriteLine("  ");
-                    Console.WriteLine($"¡Estás fuera de rango! (Distancia: {distancia}). Acércate primero.");
-                    turno = 1;
+                    Console.WriteLine($"¡Intentaste atacar fuera de rango! (Distancia: {distancia}). El ataque falló y pierdes tu turno.");
+                    turno = 0;
                 }
             }
             else if (decision == "3")
@@ -165,51 +194,70 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
                 }
                 else
                 {
-                    Console.WriteLine("¿Qué ítem deseas usar?");
-                    Console.WriteLine($"1. Poción de Vida (Disponibles: {pocion})");
-                    Console.WriteLine($"2. Escudo de Invulnerabilidad (Disponibles: {escudo})");
-                    string decisionItem = Console.ReadLine();
+                    bool enMenuItems = true;
+                    while (enMenuItems)
+                    {
+                        Console.WriteLine("  ");
+                        Console.WriteLine("¿Qué ítem deseas usar?");
+                        Console.WriteLine($"1. Poción de Vida (Disponibles: {pocion} | Cura: +{curacionPocion} HP)");
+                        Console.WriteLine($"2. Escudo de Invulnerabilidad (Disponibles: {escudo} | Duración: {duracionEscudo} turno(s))");
+                        Console.WriteLine("3. Regresar al menú principal.");
+                        string decisionItem = Console.ReadLine();
 
-                    if (decisionItem != "1" && decisionItem != "2")
-                    {
-                        Console.WriteLine("Opción inválida. Intenta de nuevo.");
-                        turno = 1;
-                    }
-                    else if (decisionItem == "1")
-                    {
-                        if (pocion > 0)
+                        if (decisionItem != "1" && decisionItem != "2" && decisionItem != "3")
                         {
-                            pocion = pocion - 1;
-                            vidaJug = Math.Min(VIDA_MAX_JUG, vidaJug + curacionPocion);
                             Console.WriteLine("  ");
-                            Console.WriteLine($"Has usado una poción. Recuperaste {curacionPocion} de vida. Tu vida ahora es: {vidaJug}");
-                            turno = 1;
+                            Console.WriteLine("Opción inválida. Intenta de nuevo.");
                         }
-                        else
+                        else if (decisionItem == "1")
                         {
-                            Console.WriteLine("  ");
-                            Console.WriteLine("Ya no te quedan pociones.");
-                            turno = 1;
+                            if (pocion > 0)
+                            {
+                                pocion = pocion - 1;
+                                vidaJug = Math.Min(VIDA_MAX_JUG, vidaJug + curacionPocion);
+                                Console.WriteLine("  ");
+                                Console.WriteLine($"Has usado una poción. Recuperaste {curacionPocion} de vida. Tu vida ahora es: {vidaJug}");
+                                enMenuItems = false;
+                                turno = 1;
+                            }
+                            else
+                            {
+                                Console.WriteLine("  ");
+                                Console.WriteLine("Ya no te quedan pociones. Elige otro ítem o regresa.");
+                            }
                         }
-                    }
-                    else if (decisionItem == "2")
-                    {
-                        if (escudo > 0)
+                        else if (decisionItem == "2")
                         {
-                            escudo = escudo - 1;
-                            turnosEscudo = duracionEscudo;
-                            Console.WriteLine("  ");
-                            Console.WriteLine($"Has activado el escudo. Eres invulnerable por {turnosEscudo} turno(s).");
-                            turno = 1;
+                            if (escudo > 0)
+                            {
+                                escudo = escudo - 1;
+                                turnosEscudo = duracionEscudo;
+                                Console.WriteLine("  ");
+                                Console.WriteLine($"Has activado el escudo. Eres invulnerable por {turnosEscudo} turno(s).");
+                                enMenuItems = false;
+                                turno = 1;
+                            }
+                            else
+                            {
+                                Console.WriteLine("  ");
+                                Console.WriteLine("Ya no te quedan escudos. Elige otro ítem o regresa.");
+                            }
                         }
-                        else
+                        else if (decisionItem == "3")
                         {
                             Console.WriteLine("  ");
-                            Console.WriteLine("Ya no te quedan escudos.");
+                            Console.WriteLine("Regresando al menú de combate...");
+                            enMenuItems = false;
                             turno = 1;
                         }
                     }
                 }
+            }
+            else if (decision == "4")
+            {
+                Console.WriteLine("  ");
+                Console.WriteLine("Has decidido esperar y mantener tu posición...");
+                turno = 0;
             }
         }
         else if (turno == 0)
@@ -227,14 +275,27 @@ while ((nivelUno || nivelCinco || nivelSeis) && vidaJug > 0)
                 if (turnosEscudo > 0)
                 {
                     Console.WriteLine("El enemigo ha atacado, pero eres invulnerable por el escudo. No pierdes vida.");
-                    turnosEscudo = turnosEscudo - 1;
-                    Console.WriteLine($"Turnos de escudo restantes: {turnosEscudo}");
+                    Console.WriteLine($"Tu vida se mantiene intacta en: {vidaJug}");
                 }
                 else
                 {
                     Console.WriteLine("El enemigo ha atacado. Has perdido: " + danoEnemigo);
                     vidaJug = Math.Max(0, vidaJug - danoEnemigo);
                     Console.WriteLine("Tu vida ahora es de: " + vidaJug);
+                }
+            }
+
+            // Descuento y aviso de duración del escudo al terminar el turno
+            if (turnosEscudo > 0)
+            {
+                turnosEscudo = turnosEscudo - 1;
+                if (turnosEscudo > 0)
+                {
+                    Console.WriteLine($"Turnos de escudo restantes: {turnosEscudo}");
+                }
+                else
+                {
+                    Console.WriteLine("¡Tu escudo de invulnerabilidad se ha agotado!");
                 }
             }
 
