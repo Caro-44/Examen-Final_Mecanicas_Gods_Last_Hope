@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ejemplo", "Ejemplo\Ejemplo.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Caminata", "Caminata\Caminata.csproj", "{F222A18D-7E03-40EC-B576-29355C709A2B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ejemplo 2", "Ejemplo 2\Ejemplo 2.csproj", "{E81DBAB9-45B1-4620-A61D-6B99C4E9443A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{F222A18D-7E03-40EC-B576-29355C709A2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F222A18D-7E03-40EC-B576-29355C709A2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F222A18D-7E03-40EC-B576-29355C709A2B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E81DBAB9-45B1-4620-A61D-6B99C4E9443A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E81DBAB9-45B1-4620-A61D-6B99C4E9443A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E81DBAB9-45B1-4620-A61D-6B99C4E9443A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E81DBAB9-45B1-4620-A61D-6B99C4E9443A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
